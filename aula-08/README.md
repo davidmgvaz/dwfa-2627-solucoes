@@ -1,5 +1,7 @@
 # Aula 08 — Qualidade e entrega: CI, Docker, Nginx · Quality and delivery: CI, Docker, Nginx
 
+> **O CI a correr · the CI running:** esta pasta existe também como repositório próprio, com o *workflow* na raiz e por isso a correr de facto — [davidmgvaz/dwfa-2627-aula-08](https://github.com/davidmgvaz/dwfa-2627-aula-08) (separador Actions, selo e dois *pull requests* de exemplo). · This folder also exists as its own repository, where the workflow sits at the root and therefore actually runs.
+
 Aula 08 (23/11/2026) · referência para o ponto 7 (CI) e o ponto 8 (contentores) do M2 · reference for M2 points 7 (CI) and 8 (containers) — construída sobre `ficha-05/` · built on top of `ficha-05/`. O código da aplicação não muda; o que é novo é **como se verifica e como se entrega** · the application code does not change; what is new is **how it is checked and how it is shipped**.
 
 **PT** — Um `Dockerfile` *multi-stage* para o backend (uv no build; Gunicorn com *workers* Uvicorn no runtime, sem root), a mesma imagem para a API e para o *worker* Celery; um `frontend/Dockerfile` que constrói a SPA com Node e a serve com Nginx (`try_files` para o `index.html`; `/api/`, `/admin/`, `/static/` e `/ws/` encaminhados para o backend); um `compose.prod.yaml` com cinco serviços e uma só porta publicada; e um *workflow* de CI com três *jobs* (backend, frontend, imagens). Não é a única resposta certa: comparem com o vosso repositório.

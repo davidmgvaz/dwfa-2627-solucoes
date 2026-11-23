@@ -12,7 +12,7 @@
 | 03 | JWT, permissões por papel e por objeto, CORS, throttling, `check --deploy` · JWT, role and object permissions, CORS, throttling, `check --deploy` | 30/10/2026 | [`ficha-03/`](ficha-03/) |
 | 04 | SPA Vue autenticada · Authenticated Vue SPA | 13/11/2026 | [`ficha-04/`](ficha-04/) |
 | 05 | Tarefas, WebSockets, caching, JSONB/Redis · Tasks, WebSockets, caching, JSONB/Redis | 20/11/2026 | [`ficha-05/`](ficha-05/) |
-| — | Aula 08 — CI, Docker, Nginx: referência para o M2 · M2 reference | — | [`aula-08/`](aula-08/) |
+| — | Aula 08 — CI, Docker, Nginx: referência para o M2 · M2 reference | — | [`aula-08/`](aula-08/) · [repositório com o CI a correr · repository with CI running](https://github.com/davidmgvaz/dwfa-2627-aula-08) |
 | 06 | Performance e observabilidade sobre o M2 · Performance and observability on M2 | 02/12/2026 | `ficha-06/` |
 
 Requisitos · Requirements: Python 3.13, [uv](https://docs.astral.sh/uv/), Docker Compose v2, Git; a partir da Ficha 04, Node.js 22 LTS · from Ficha 04 on, Node.js 22 LTS. Cada pasta tem o seu README com os comandos · each folder's README has the commands.
