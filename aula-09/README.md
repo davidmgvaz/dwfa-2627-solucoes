@@ -1,5 +1,7 @@
 # Aula 09 — Performance e observabilidade · Performance and observability
 
+> **Para repetir a demonstração da aula, passo a passo:** [`GUIAO.md`](GUIAO.md) (≈ 45 min, em português).
+
 Aula 09 (28/11/2026) · referência do workshop e da Ficha 06 · reference for the workshop and Ficha 06 — construída sobre `aula-08/` · built on top of `aula-08/`.
 
 **PT** — Duas perguntas sobre a aplicação que já existe: **quão rápida é** e **como saberíamos se deixasse de o ser**. Para a primeira: um middleware que mede cada pedido (duração, número de queries, tempo na base de dados), um `seed --big` com 200 000 encomendas, um script de medição e três problemas plantados ao lado da correção (`shop/lab.py`). Para a segunda: métricas em `/metrics` (django-prometheus mais três métricas próprias), Prometheus e Grafana num ficheiro Compose à parte, logs estruturados em JSON e o Sentry ligado por variável de ambiente.

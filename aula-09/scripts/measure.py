@@ -2,6 +2,7 @@
 """Medir um endpoint, antes e depois · measure an endpoint, before and after (Aula 09).
 
     python scripts/measure.py http://localhost:8000/api/v1/orders/ -u ana -p pass1234
+    python scripts/measure.py lab/orders-nplus1/ -u gestora -p pass1234      # --base http://localhost/api/v1
     python scripts/measure.py http://localhost/api/v1/lab/orders-nplus1/ \\
         -u gestora -p pass1234 -n 50 -c 4
 
@@ -59,7 +60,10 @@ def percentile(values, p):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("url")
+    parser.add_argument("url", help="URL completo, ou só o caminho · full URL, or just the path")
+    parser.add_argument(
+        "--base", default="http://localhost/api/v1", help="para caminhos · for paths"
+    )
     parser.add_argument("-n", type=int, default=30, help="pedidos · requests (30)")
     parser.add_argument("-c", type=int, default=1, help="em paralelo · parallel clients (1)")
     parser.add_argument("-u", "--username")
@@ -68,6 +72,8 @@ def main():
     parser.add_argument("--token-path", default="/api/v1/auth/token/")
     args = parser.parse_args()
 
+    if not args.url.startswith("http"):  # só o caminho · path only: lab/orders-nplus1/
+        args.url = args.base.rstrip("/") + "/" + args.url.lstrip("/")
     parts = urlsplit(args.url)
     token = args.token
     if args.username and not token:
