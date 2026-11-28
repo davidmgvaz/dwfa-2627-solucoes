@@ -1,0 +1,18 @@
+# Prometheus (Aula 09) — quem é perguntado, e de quanto em quanto tempo
+# Prometheus — who gets asked, and how often
+global:
+  scrape_interval: 5s          # curto para a demo; em produção 15–60 s · short for the demo
+  evaluation_interval: 15s
+
+rule_files: [alerts.yml]
+
+scrape_configs:
+  - job_name: shop
+    metrics_path: /metrics
+    # DNS do Docker: `web` resolve para TODAS as réplicas (--scale web=2 → dois alvos)
+    # Docker DNS: `web` resolves to ALL replicas (--scale web=2 → two targets)
+    dns_sd_configs:
+      - names: [web]
+        type: A
+        port: 8000
+        refresh_interval: 10s

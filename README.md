@@ -13,6 +13,7 @@
 | 04 | SPA Vue autenticada · Authenticated Vue SPA | 13/11/2026 | [`ficha-04/`](ficha-04/) |
 | 05 | Tarefas, WebSockets, caching, JSONB/Redis · Tasks, WebSockets, caching, JSONB/Redis | 20/11/2026 | [`ficha-05/`](ficha-05/) |
 | — | Aula 08 — CI, Docker, Nginx: referência para o M2 · M2 reference | — | [`aula-08/`](aula-08/) · [repositório com o CI a correr · repository with CI running](https://github.com/davidmgvaz/dwfa-2627-aula-08) |
-| 06 | Performance e observabilidade sobre o M2 · Performance and observability on M2 | 02/12/2026 | `ficha-06/` |
+| — | Aula 09 — Performance e observabilidade: referência do workshop e da Ficha 06 · workshop and Ficha 06 reference | — | [`aula-09/`](aula-09/) |
+| 06 | Performance e observabilidade no projeto do grupo · Performance and observability on the group project | 04/12/2026 | feita no projeto de cada grupo; referência em · done on each group's project; reference in [`aula-09/`](aula-09/) |
 
 Requisitos · Requirements: Python 3.13, [uv](https://docs.astral.sh/uv/), Docker Compose v2, Git; a partir da Ficha 04, Node.js 22 LTS · from Ficha 04 on, Node.js 22 LTS. Cada pasta tem o seu README com os comandos · each folder's README has the commands.

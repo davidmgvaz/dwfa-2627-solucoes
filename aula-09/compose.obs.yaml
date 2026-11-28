@@ -1,0 +1,45 @@
+# Observabilidade · observability (Aula 09) — acrescenta-se ao «prod» local, não o substitui:
+#   docker compose -f compose.prod.yaml -f compose.obs.yaml up --build -d
+#   → Grafana     http://localhost:3000   (painel «Shop — pedidos e negócio»)
+#   → Prometheus  http://localhost:9090   (Status → Targets: os alvos têm de estar UP)
+# PT: o Prometheus vai buscar /metrics a cada réplica de `web`, por dentro da rede; o Nginx
+#     não publica /metrics. O Grafana só lê do Prometheus.
+# EN: Prometheus scrapes /metrics from every `web` replica, inside the network; Nginx does
+#     not publish /metrics. Grafana only reads from Prometheus.
+services:
+  web:
+    environment:
+      # Gunicorn com 2 workers = 2 processos, cada um com os seus contadores. Com esta pasta
+      # o prometheus_client junta-os; sem ela cada scrape apanha um worker ao acaso.
+      # Gunicorn with 2 workers = 2 processes, each with its own counters. With this
+      # directory prometheus_client merges them; without it each scrape hits a random worker.
+      PROMETHEUS_MULTIPROC_DIR: /tmp/prometheus
+    tmpfs: ["/tmp/prometheus:mode=1777"]
+
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    restart: unless-stopped
+    volumes:
+      - ./obs/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./obs/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - promdata:/prometheus
+    ports: ["${PROMETHEUS_PORT:-9090}:9090"]
+    depends_on: [web]
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    restart: unless-stopped
+    environment:
+      # demo local: entra-se sem login, só para ver · local demo: no login, view only
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_DEFAULT_THEME: light
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/shop.json
+    volumes:
+      - ./obs/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./obs/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["${GRAFANA_PORT:-3000}:3000"]
+    depends_on: [prometheus]
+
+volumes:
+  promdata: {}

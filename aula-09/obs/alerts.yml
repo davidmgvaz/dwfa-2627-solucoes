@@ -1,0 +1,23 @@
+# Alertas (Aula 09) — um alerta é uma pergunta sobre uma métrica, com um prazo.
+# Alerts — an alert is a question about a metric, with a duration.
+# Alertar sobre SINTOMAS (o utilizador espera, o utilizador vê erros), não sobre causas.
+# Alert on SYMPTOMS (users wait, users see errors), not on causes.
+groups:
+  - name: shop
+    rules:
+      - alert: SlowRequests
+        expr: >
+          histogram_quantile(0.95, sum by (le) (
+            rate(django_http_requests_latency_seconds_by_view_method_bucket[5m]))) > 0.5
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "p95 acima de 500 ms há 5 minutos · p95 above 500 ms for 5 minutes"
+      - alert: ServerErrors
+        expr: >
+          sum(rate(django_http_responses_total_by_status_total{status=~"5.."}[5m]))
+            / sum(rate(django_http_responses_total_by_status_total[5m])) > 0.01
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "mais de 1% de respostas 5xx · more than 1% of responses are 5xx"
